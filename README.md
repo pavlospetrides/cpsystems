@@ -12,6 +12,8 @@ CPsmart is a planned local-first, multi-protocol smart-home control system: a pr
 - [Device integrations](docs/INTEGRATIONS.md) — Zigbee, Tasmota, Shelly, Sonoff and future protocols.
 - [Installer wizard](docs/INSTALLER_WIZARD.md) — exact first-run workflow, including repeaters and pairing.
 - [Development roadmap](docs/ROADMAP.md) — ordered implementation phases and acceptance gates.
+- [UI/UX specification](design/UI_SPEC.md) — premium touch-first wall panel and dedicated phone layout.
+- [Interactive GUI reference](design/cpsmart-ui-prototype.html) — download and open locally to preview all 18 screens, both layouts and themes (simulated data only).
 
 ## Core direction
 

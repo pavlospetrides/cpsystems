@@ -7,6 +7,7 @@
 4. [Integrations](docs/INTEGRATIONS.md)
 5. [Installer wizard](docs/INSTALLER_WIZARD.md)
 6. [Roadmap](docs/ROADMAP.md)
+7. [UI/UX specification](design/UI_SPEC.md) and [interactive wall panel/mobile reference](design/cpsmart-ui-prototype.html) — design baseline, not production code.
 
 Treat the latest explicit founder requirements as authoritative. The specs distinguish requirements from proposed implementation choices. Do not silently override requirements. If an existing implementation conflicts, inspect evidence and report the conflict before destructive changes.
 

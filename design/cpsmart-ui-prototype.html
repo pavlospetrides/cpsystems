@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CPsmart — Wall Panel & Mobile Prototype</title></head><body>
+<div id="cp-preview" class="cp-preview">
+  <div class="cp-toolbar"><div class="device-tabs" role="group" aria-label="Device preview"><button type="button" id="cp-panel" aria-pressed="true">Wall panel</button><button type="button" id="cp-phone" aria-pressed="false">Mobile app</button></div>
+    <label>Screen <select id="cp-jump" aria-label="Select screen"></select></label>
+    <button id="cp-theme" type="button" aria-label="Toggle dark mode">Appearance</button>
+  </div>
+  <div class="cp-frame" id="cp-frame">
+    <div class="cp-shell" id="cp-shell"></div>
+  </div>
+  <div class="cp-preview-bottom"><span>CPsmart · design reference · simulated data</span><span id="cp-counter"></span></div>
+</div>
+<style>
+#cp-preview{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;color:inherit;line-height:1.35}
+#cp-preview *{box-sizing:border-box}
+#cp-preview button,#cp-preview select,#cp-preview input{font:inherit}
+#cp-preview button{min-height:44px}
+#cp-preview .cp-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#cp-preview .cp-toolbar label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;flex:1}
+#cp-preview .cp-toolbar select,#cp-preview .cp-toolbar button{background:transparent;color:inherit;border:1px solid #8886;border-radius:10px;padding:8px 12px;min-height:44px}
+#cp-preview .cp-toolbar select{max-width:100%;flex:1;color-scheme:light dark}
+#cp-preview .cp-toolbar button{display:flex;gap:7px;align-items:center}
+#cp-preview .cp-frame{padding:9px;background:#282b2d;border:1px solid #4d5053;border-radius:23px;box-shadow:0 10px 24px #0002}
+#cp-preview .cp-shell{--bg:#f4f3ef;--surface:#fff;--soft:#ecece7;--text:#202321;--muted:#6d726e;--line:#dedfd9;--brand:#255b4b;--on:#fff;--tint:#dcece3;--warn:#94662d;--warn-bg:#f6ebd9;--warm:#f6e8cb;background:var(--bg);color:var(--text);border-radius:15px;overflow:hidden;min-height:480px;display:flex;flex-direction:column;color-scheme:light}
+#cp-preview .cp-shell.dark{--bg:#171b1b;--surface:#242a29;--soft:#303735;--text:#f4f4ed;--muted:#acb6b0;--line:#3a4240;--brand:#a4d3bc;--on:#142b21;--tint:#293f35;--warn:#edc783;--warn-bg:#403522;--warm:#493e29;color-scheme:dark}
+#cp-preview h1,#cp-preview h2,#cp-preview h3,#cp-preview p{margin:0}
+#cp-preview h1{font-size:clamp(23px,3.8vw,34px);line-height:1.1;letter-spacing:-.05em;font-weight:650}
+#cp-preview h2{font-size:18px;letter-spacing:-.025em;font-weight:650}
+#cp-preview h3{font-size:14px;font-weight:650}
+#cp-preview .muted{color:var(--muted);font-size:12px}
+#cp-preview .header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;gap:12px;border-bottom:1px solid var(--line);background:var(--surface)}
+#cp-preview .brand{display:flex;gap:9px;align-items:center;font-size:19px;font-weight:750;letter-spacing:-.06em;white-space:nowrap}
+#cp-preview .mark{display:grid;place-items:center;width:30px;height:30px;background:var(--brand);color:var(--on);border-radius:9px;letter-spacing:-.04em;font-size:15px;font-weight:700}
+#cp-preview .head-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+#cp-preview .status{color:var(--brand);font-weight:550;display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}
+#cp-preview .dot{width:7px;height:7px;border-radius:100%;background:var(--brand);display:inline-block}
+#cp-preview .wizard-progress{height:3px;background:var(--line)}
+#cp-preview .wizard-progress div{height:3px;background:var(--brand);transition:width .2s}
+#cp-preview .body{padding:23px 24px;flex:1;display:grid;gap:16px;align-content:start}
+#cp-preview .intro{display:grid;gap:6px}
+#cp-preview .over{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.11em;color:var(--brand)}
+#cp-preview .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#cp-preview .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#cp-preview .tile,#cp-preview .panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0;display:grid;gap:8px}
+#cp-preview .tile{text-align:left;color:var(--text)}
+#cp-preview .tile.selected{border-color:var(--brand);background:var(--tint)}
+#cp-preview .tiletop,#cp-preview .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#cp-preview .tiletop svg{width:23px;height:23px}
+#cp-preview .labelstack{display:grid;gap:3px;min-width:0}
+#cp-preview .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:7px;background:var(--tint);color:var(--brand);font-size:11px;font-weight:600;white-space:nowrap}
+#cp-preview .pill.warn{background:var(--warn-bg);color:var(--warn)}
+#cp-preview .primary,#cp-preview .secondary,#cp-preview .smallbtn{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:10px 16px;font-weight:600}
+#cp-preview .primary{background:var(--brand);color:var(--on);border:1px solid var(--brand)}
+#cp-preview .secondary,#cp-preview .smallbtn{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+#cp-preview .smallbtn{padding:7px 10px;font-size:12px}
+#cp-preview button:disabled{opacity:.45}
+#cp-preview .fields{display:grid;gap:10px}
+#cp-preview .fields label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+#cp-preview .fields input,#cp-preview .fields select{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+#cp-preview .divider{height:1px;background:var(--line)}
+#cp-preview .footer{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);padding:12px 20px;border-top:1px solid var(--line)}
+#cp-preview .footer .primary{min-width:115px}
+#cp-preview .nav{display:flex;justify-content:space-around;gap:4px;padding:7px 9px;background:var(--surface);border-top:1px solid var(--line)}
+#cp-preview .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:11px;min-height:48px}
+#cp-preview .nav button.active{background:var(--tint);color:var(--brand);font-weight:650}
+#cp-preview .notice{display:flex;align-items:center;gap:9px;background:var(--tint);color:var(--brand);border-radius:10px;padding:10px 12px;font-size:12px}
+#cp-preview .notice.warn{background:var(--warn-bg);color:var(--warn)}
+#cp-preview .list{display:grid;gap:0}
+#cp-preview .listitem{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+#cp-preview .listitem:last-child{border-bottom:0}
+#cp-preview .itemleft{display:flex;align-items:center;gap:10px;min-width:0}
+#cp-preview .iconbox{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--soft);color:var(--muted)}
+#cp-preview .switch{display:flex;align-items:center;justify-content:flex-start;background:#a5aaa7;border-radius:20px;padding:3px;width:40px;height:23px;flex:none}
+#cp-preview .switch.on{justify-content:flex-end;background:var(--brand)}
+#cp-preview .knob{height:17px;width:17px;border-radius:50%;background:#fff}
+#cp-preview .light-on{background:var(--warm);color:var(--text)}
+#cp-preview .scene{display:grid;justify-items:start;gap:7px;padding:12px}
+#cp-preview .screen-nav{display:flex;gap:5px;flex-wrap:wrap}
+#cp-preview .screen-nav button{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;min-height:44px;font-size:12px}
+#cp-preview .screen-nav button.active{background:var(--tint);border-color:var(--brand);color:var(--brand)}
+#cp-preview .cp-preview-bottom{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:inherit;opacity:.7;margin:10px 2px 0}
+#cp-preview .hero{background:var(--brand);color:var(--on);border-radius:14px;padding:18px;display:grid;gap:8px}
+#cp-preview .hero p{font-size:13px;opacity:.8}
+#cp-preview .hero .secondary{background:transparent;color:var(--on);border-color:currentColor}
+#cp-preview .big-icon{height:56px;width:56px;display:grid;place-items:center;border-radius:15px;background:var(--tint);color:var(--brand)}
+#cp-preview .big-icon svg{width:30px;height:30px}
+#cp-preview .welcome{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+#cp-preview .touch-demo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#292d2c;padding:13px;border-radius:15px}
+#cp-preview .touch-demo button{background:#383e3c;color:#b9c9c1;border:1px solid #555e59;border-radius:10px;display:grid;place-items:center;gap:5px;min-height:66px;font-size:11px}
+#cp-preview .touch-demo button.active{border-color:#a4d3bc;color:#a4d3bc}
+#cp-preview .check{color:var(--brand);font-weight:600}
+#cp-preview .room-head{display:flex;justify-content:space-between;align-items:end;gap:10px}
+#cp-preview svg{flex-shrink:0;width:17px;height:17px}
+@media(max-width:540px){#cp-preview .cp-frame{padding:5px;border-radius:16px}#cp-preview .cp-shell{border-radius:11px;min-height:460px}#cp-preview .body{padding:16px;gap:13px}#cp-preview .header,#cp-preview .footer{padding:10px 12px}#cp-preview .head-right .hide-small{display:none}#cp-preview .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}#cp-preview .welcome{grid-template-columns:1fr}#cp-preview .tile,#cp-preview .panel{padding:10px}#cp-preview .cp-toolbar label{min-width:100%}#cp-preview .nav button{font-size:10px}#cp-preview .footer{flex-wrap:wrap}}
+@media(max-width:360px){#cp-preview .grid2{grid-template-columns:1fr}#cp-preview .head-right{font-size:10px}#cp-preview .body{padding:12px}#cp-preview .brand{font-size:16px}}
+</style>
+<style>
+body{margin:0;background:#e8e8e5;color:#282b2a;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}html{color-scheme:light}#cp-preview{max-width:1180px;padding:24px;margin:0 auto}
+#cp-preview .cp-toolbar{background:#f8f8f6;padding:10px;border:1px solid #d5d6d1;border-radius:20px;gap:12px}
+#cp-preview .cp-toolbar label{font-size:12px;min-width:190px}
+#cp-preview .cp-toolbar select,#cp-preview .cp-toolbar button{background:#fff;color:#252825;border:1px solid #dedfda;border-radius:12px}
+#cp-preview .device-tabs{display:flex;padding:4px;background:#e9e9e5;border-radius:14px;gap:4px}
+#cp-preview .device-tabs button{min-height:40px;padding:7px 13px;background:transparent;border:0}
+#cp-preview .device-tabs button[aria-pressed=true]{background:#222724;color:white;box-shadow:0 2px 6px #0001}
+#cp-preview .cp-frame{padding:9px;background:#252827;border:1px solid #4e514e;border-radius:29px;box-shadow:0 20px 50px #181a182b,0 1px 2px #1515152b}
+#cp-preview .cp-shell{--bg:#f4f4f0;--surface:#fff;--soft:#edede8;--text:#202622;--muted:#747a75;--line:#e4e6df;--brand:#25493b;--on:#fff;--tint:#e1ece5;--warm:#f3e7d0;border-radius:21px;min-height:580px}
+#cp-preview .cp-shell.dark{--bg:#141716;--surface:#202522;--soft:#2a302c;--text:#f6f7f1;--muted:#aab1a9;--line:#333a34;--brand:#afd3bd;--on:#17271f;--tint:#303e34;--warm:#453c29}
+#cp-preview .header{background:var(--bg);border-bottom:0;padding:17px 23px}
+#cp-preview .brand{font-size:21px;letter-spacing:-.06em}#cp-preview .mark{width:32px;height:32px;border-radius:11px;background:var(--text);color:var(--bg);font-size:13px;font-weight:700}
+#cp-preview .head-right{gap:16px}
+#cp-preview .workspace{display:flex;flex:1;min-width:0}#cp-preview .workspace.installer{flex-direction:column}
+#cp-preview .workspace .body{min-width:0;flex:1}
+#cp-preview .body{padding:24px 28px 25px;gap:18px}
+#cp-preview h1{font-size:clamp(29px,4vw,39px);letter-spacing:-.055em;font-weight:650}
+#cp-preview h2{font-size:18px;letter-spacing:-.03em}
+#cp-preview .over{font-size:11px;letter-spacing:.07em;color:var(--muted)}
+#cp-preview .muted{font-size:12px}
+#cp-preview .tile,#cp-preview .panel{border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 3px 8px #00000004;gap:9px}
+#cp-preview .tile.selected{border-color:var(--brand);background:var(--tint)}
+#cp-preview .scene{gap:14px;min-height:80px}#cp-preview .scene svg{width:22px;height:22px}
+#cp-preview .primary,#cp-preview .secondary,#cp-preview .smallbtn{border-radius:13px;min-height:44px}
+#cp-preview .fields input,#cp-preview .fields select{border-radius:12px}
+#cp-preview .iconbox{border-radius:12px;width:39px;height:39px}
+#cp-preview .footer{background:var(--bg);border-top:1px solid var(--line);padding:17px 26px}
+#cp-preview .nav{display:flex;justify-content:flex-start;gap:6px;flex-direction:column;padding:10px 12px;width:100px;border-top:0;border-right:1px solid var(--line);background:var(--bg);flex:none}
+#cp-preview .nav button{flex:0 0 auto;min-height:63px;font-size:11px;border-radius:16px;padding:9px 5px}
+#cp-preview .nav button svg{width:21px;height:21px}
+#cp-preview .home-summary{background:var(--brand);color:var(--on);border-radius:23px;padding:21px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+#cp-preview .home-summary .over{color:inherit;opacity:.7}#cp-preview .home-number{font-size:51px;line-height:1.04;font-weight:640;letter-spacing:-.075em;margin:5px 0}
+#cp-preview .home-number span{font-size:23px;opacity:.55;font-weight:400;letter-spacing:-.03em}
+#cp-preview .home-summary p{opacity:.85;font-size:13px}
+#cp-preview .home-symbol{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;border:1px solid currentColor;opacity:.6}
+#cp-preview .home-symbol svg{width:55px;height:55px;stroke-width:1.1}
+#cp-preview .cp-preview-bottom{color:#444b46}
+#cp-preview.phone .cp-frame{max-width:410px;margin:0 auto;padding:10px;border-radius:45px}
+#cp-preview.phone .cp-shell{border-radius:35px;min-height:735px}
+#cp-preview.phone .phone-status{padding:17px 23px 4px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:650}
+#cp-preview.phone .phone-status>span:last-child{display:flex;align-items:center;gap:6px}
+#cp-preview.phone .battery{display:inline-block;width:20px;height:10px;box-shadow:0 0 0 1px currentColor;border-radius:3px;background:linear-gradient(90deg,currentColor 85%,transparent 85%);border:2px solid var(--bg)}
+#cp-preview.phone .header{padding:10px 20px 12px}#cp-preview.phone .header .head-right>span:last-child,#cp-preview.phone .header .hide-small{display:none}
+#cp-preview.phone .workspace{flex-direction:column}#cp-preview.phone .body{padding:17px 18px 22px;gap:15px}
+#cp-preview.phone h1{font-size:31px}#cp-preview.phone h2{font-size:17px}
+#cp-preview.phone .nav{flex-direction:row;width:auto;padding:7px 7px 14px;gap:3px;justify-content:space-around;border-right:0;border-top:1px solid var(--line);background:var(--surface);margin:0 10px 10px;border:1px solid var(--line);border-radius:24px;box-shadow:0 4px 16px #0001}
+#cp-preview.phone .nav button{flex:1;min-height:53px;padding:6px 1px;font-size:10px;border-radius:18px}
+#cp-preview.phone .nav button svg{width:20px;height:20px}
+#cp-preview.phone .tile,#cp-preview.phone .panel{padding:13px;border-radius:19px}
+#cp-preview.phone .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#cp-preview.phone .grid2{gap:9px}
+#cp-preview.phone .home-summary{padding:16px;border-radius:22px}#cp-preview.phone .home-symbol{width:75px;height:75px}#cp-preview.phone .home-symbol svg{width:34px;height:34px}
+#cp-preview.phone .home-number{font-size:43px}#cp-preview.phone .scene{min-height:80px}
+#cp-preview.phone .footer{padding:12px}
+@media(min-width:850px){#cp-preview:not(.phone) .workspace.customer .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}#cp-preview:not(.phone) .workspace.customer .body>.intro,#cp-preview:not(.phone) .workspace.customer .body>.room-head,#cp-preview:not(.phone) .workspace.customer .body>.panel,#cp-preview:not(.phone) .workspace.customer .body>.grid2,#cp-preview:not(.phone) .workspace.customer .body>.grid3,#cp-preview:not(.phone) .workspace.customer .body>.row,#cp-preview:not(.phone) .workspace.customer .body>.home-summary,#cp-preview:not(.phone) .workspace.customer .body>.screen-nav{grid-column:1/-1}#cp-preview:not(.phone) .workspace.customer .body>.grid2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){#cp-preview{padding:10px}#cp-preview .workspace.customer{flex-direction:column}#cp-preview:not(.phone) .workspace.customer .nav{order:2;flex-direction:row;width:auto;border-right:0;border-top:1px solid var(--line)}#cp-preview:not(.phone) .workspace.customer .nav button{flex:1;min-height:49px}#cp-preview .body{padding:16px}#cp-preview .cp-toolbar label{min-width:0}#cp-preview .cp-toolbar{justify-content:space-between}#cp-preview .cp-frame{border-radius:22px}#cp-preview .phone .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){#cp-preview.phone .grid2{grid-template-columns:1fr}#cp-preview.phone .body{padding:13px 10px}#cp-preview.phone .cp-frame{padding:6px}#cp-preview.phone .nav{margin:0 5px 5px}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('cp-preview'), shell=root.querySelector('#cp-shell'), jump=root.querySelector('#cp-jump');
+const shapes={
+house:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',lightbulb:'<path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0l-1 2H9z"/>',network:'<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/>',wifi:'<path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0m-9 4a5 5 0 0 1 6 0"/><circle cx="12" cy="21" r="1"/>','radio-tower':'<path d="M12 9 7 22h10zM5 5a10 10 0 0 0 0 12m14-12a10 10 0 0 1 0 12M8 8a6 6 0 0 0 0 6m8-6a6 6 0 0 1 0 6"/><circle cx="12" cy="11" r="1"/>',cpu:'<rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',usb:'<path d="M12 3v16m0-16-3 3m3-3 3 3m-3 10H7v-4m5 1h5V9"/><circle cx="7" cy="10" r="2"/><rect x="15" y="5" width="4" height="4"/><circle cx="12" cy="21" r="2"/>',router:'<rect x="3" y="12" width="18" height="8" rx="3"/><path d="M7 12V5m10 7V5m-10 11h.01m4 0h.01"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>','check-circle-2':'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','alert-circle':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/>',circle:'<circle cx="12" cy="12" r="9"/>',plus:'<path d="M12 5v14M5 12h14"/>','chevron-left':'<path d="m15 6-6 6 6 6"/>','chevron-right':'<path d="m9 6 6 6-6 6"/>','arrow-left':'<path d="M20 12H4m7-7-7 7 7 7"/>','door-open':'<path d="M3 21h18M6 21V4h12v17M6 4l8 3v14m-3-7h.01"/>',scan:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M4 12h16"/>',layers:'<path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>','toggle-right':'<rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="15" cy="12" r="3"/>',power:'<path d="M12 2v9M6 5a9 9 0 1 0 12 0"/>','shield-check':'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6zM8 12l3 3 5-6"/>','layout-grid':'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',workflow:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M6.5 10v7.5H14M10 6.5h7.5V14"/>',settings:'<circle cx="12" cy="12" r="4"/><path d="m10 2-1 3-3 1-3 1-1 3 2 2-2 3 2 3 3-1 3 2 1 3h3l1-3 3-2 3 1 2-3-2-3 2-2-1-3-3-1-3-1-1-3z"/>',film:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18m10-18v18M3 8h4m-4 8h4m10-8h4m-4 8h4"/>',moon:'<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z"/>',sofa:'<path d="M4 12V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M2 12a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2zm3 6v3m14-3v3"/>','cooking-pot':'<path d="M4 9h16v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 12h2m16 0h2M3 6h18M10 6V3h4v3"/>','bed-double':'<path d="M3 20V5m18 15v-7H3m0 4h18M6 13V9a2 2 0 0 1 2-2h3v6m0-6h5a3 3 0 0 1 3 3v3"/>',plug:'<path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-6 6v4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',languages:'<path d="M3 5h12M9 2v3m4 0c-1 6-5 10-10 12m2-7c2 4 5 6 8 7m1 4 4-10 4 10m-7-3h6"/>'
+};
+const ico=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(shapes[n]||shapes.circle)+'</svg>';
+const names=['Welcome & Network','Select Technologies','Zigbee Coordinator','Zigbee Repeaters','Network Verification','Tasmota / Shelly / Sonoff','Create Home','Discover & Pair','Identify & Assign','Test & Finish','Customer Home','Rooms','Room Detail','All Devices','Scenes','Automations','Customer Settings','Installer Maintenance'];
+const steps=[1,2,3,3,3,3,4,5,6,7];
+let s=10,dark=false, phone=false, ip='192.168.1.101',port='6638',selectedDiscovery='Zigbee', tech=new Set(['Zigbee']),mode='Ethernet / PoE',connected=true,reps=['Stair repeater'],pairMode='Single pairing',paired=true,channel=0,labels=['Ceiling','Cove lighting','Dining light'],rooms=['Living room','Kitchen','Bedroom','Hallway'],homeName='My Home',floor='Ground floor',activeRoom='Living room',lights=[true,false,true,false],scene='Home',notice='',automation=true,lang='English';
+const protocols=[['Zigbee','radio-tower','Coordinator + mesh'],['Tasmota','wifi','Local MQTT'],['Shelly','cpu','Local API'],['Sonoff LAN','network','Compatible devices']];
+const deviceNames=['Ceiling light','Cove lighting','Kitchen light','Bedroom light'];
+const intro=(k,h,p)=>'<div class="intro"><span class="over">'+k+'</span><h1>'+h+'</h1><p class="muted">'+p+'</p></div>';
+const pill=(v='Ready',warn=false)=>'<span class="pill'+(warn?' warn':'')+'">'+v+'</span>';
+const row=(icon,title,sub,right='')=>'<div class="listitem"><div class="itemleft"><span class="iconbox">'+ico(icon)+'</span><div class="labelstack"><h3>'+title+'</h3><span class="muted">'+sub+'</span></div></div>'+right+'</div>';
+const btn=(a,t,cls='secondary')=>'<button type="button" class="'+cls+'" data-act="'+a+'">'+t+'</button>';
+const tile=(a,i,t,sub,on=false)=>'<button type="button" data-act="'+a+'" class="tile '+(on?'selected':'')+'"><div class="tiletop">'+ico(i)+(on?ico('check-circle-2'):ico('circle'))+'</div><h3>'+t+'</h3><span class="muted">'+sub+'</span></button>';
+const note=(t,w=false)=>'<div class="notice'+(w?' warn':'')+'">'+ico(w?'alert-circle':'check-circle-2')+'<span>'+t+'</span></div>';
+const escape=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const select=(id,opts,val)=>'<select data-field="'+id+'">'+opts.map(x=>'<option'+(x===val?' selected':'')+'>'+escape(x)+'</option>').join('')+'</select>';
+const field=(label,id,val)=>'<label>'+label+'<input data-field="'+id+'" value="'+escape(val)+'"></label>';
+const navTitles=[['house','Home',10],['layout-grid','Rooms',11],['lightbulb','Devices',13],['workflow','Scenes',14],['settings','Settings',16]];
+function light(i){return '<button type="button" class="tile '+(lights[i]?'selected':'')+'" data-act="light:'+i+'"><div class="tiletop"><span class="iconbox '+(lights[i]?'light-on':'')+'">'+ico('lightbulb')+'</span><span class="switch '+(lights[i]?'on':'')+'"><span class="knob"></span></span></div><h3>'+deviceNames[i]+'</h3><span class="muted">'+(lights[i]?'On':'Off')+' · '+(['Living room','Living room','Kitchen','Bedroom'][i])+'</span></button>'}
+function sceneCard(n,i){return '<button type="button" data-act="scene:'+n+'" class="tile scene '+(scene===n?'selected':'')+'">'+ico(i)+'<h3>'+n+'</h3></button>'}
+function body(){
+switch(s){
+case 0:return intro('First-time setup','Welcome to CPsmart','Let’s prepare your home.')+'<div class="welcome"><div class="hero"><span>'+ico('house')+'</span><h2>A home that works together.</h2><p>Local control. Your home, your way.</p></div><div class="panel fields"><label>Language'+select('lang',['English','Ελληνικά'],lang)+'</label>'+row('network','Ethernet','192.168.1.100',pill('Connected'))+row('wifi','Wi-Fi','Optional wireless connection',btn('wifi','Configure','smallbtn'))+'</div></div>';
+case 1:return intro('Step 2','Select your technologies','Choose any combination used in this installation.')+'<div class="grid2">'+protocols.map(([n,i,sub])=>tile('tech:'+n,i,n,sub,tech.has(n))).join('')+'</div><div class="muted">'+tech.size+' selected · Matter and Tuya are planned, not available.</div>';
+case 2:return intro('Step 3 · Zigbee','Connect your coordinator','Choose the connection type and verify the link.')+'<div class="grid2">'+tile('mode:Ethernet / PoE','network','Ethernet / PoE','Recommended for central placement',mode==='Ethernet / PoE')+tile('mode:USB','usb','USB','Direct connection to the wall panel',mode==='USB')+'</div><div class="panel fields">'+(mode==='USB'?'<label>Serial device'+select('serial',['SONOFF USB — example'],'SONOFF USB — example')+'</label>':'<div class="grid2">'+field('IP address','ip',ip)+field('Port','port',port)+'</div>')+'<div class="row"><span class="muted">Adapter: model-specific</span>'+btn('connect','Test connection','smallbtn')+'</div></div>'+(connected?note('Coordinator ready · Zigbee2MQTT ready (demo)'):note('Connection not yet tested',true));
+case 3:return intro('Step 3 · Zigbee','Extend your network','Add routers before pairing your switches. Optional for small homes.')+'<div class="panel"><div class="row"><h2>Repeaters</h2>'+pill(reps.length+' configured')+'</div><div class="list">'+reps.map((r,i)=>row('radio-tower',escape(r),'Zigbee router · Demo',btn('remove:'+i,'Remove','smallbtn'))).join('')+'</div>'+btn('repeater',ico('plus')+' Add repeater','secondary')+'</div>'+note('Place routers where existing Zigbee signal is usable. Pairing closes after commissioning.');
+case 4:return intro('Step 3 · Zigbee','Network verification','Confirm that the coordinator and mesh infrastructure are ready.')+'<div class="panel list">'+row('network','Coordinator','Local connection',pill('Ready'))+row('radio-tower','Zigbee2MQTT','MQTT broker connected',pill('Ready'))+row('router','Repeaters',reps.length+' configured',pill('Ready'))+row('lock','Permit join','Closed',pill('Secure'))+'</div>'+note('End-device coverage will be tested during final handover.');
+case 5:return intro('Step 3 · Local integrations','Configure integrations','Prepare only the technologies selected for this home.')+'<div class="panel list">'+(protocols.slice(1).filter(([n])=>tech.has(n)).map(([n,i,sub])=>row(i,n,sub,btn('test:'+n,'Verify','smallbtn'))).join('')||'<span class="muted">No other integration selected. Continue to home setup.</span>')+'</div>'+note('Wi-Fi device provisioning and registration are completed in Step 5.');
+case 6:return intro('Step 4','Create your home','Organize the installation into floors and rooms.')+'<div class="panel fields"><div class="grid2">'+field('Home name','home',homeName)+'<label>Floor'+select('floor',['Ground floor','First floor','Second floor'],floor)+'</label></div><div class="row"><h2>Rooms</h2>'+btn('addroom',ico('plus')+' Add room','smallbtn')+'</div><div class="grid2">'+rooms.map(r=>'<div class="tile"><div class="row">'+ico('door-open')+'<span>'+escape(r)+'</span></div></div>').join('')+'</div></div>';
+case 7:return intro('Step 5','Discover devices','Connect supported devices to this home.')+'<div class="screen-nav">'+[...tech].map(t=>'<button type="button" class="'+(t===selectedDiscovery?'active':'')+'" data-act="discover:'+t+'">'+t+'</button>').join('')+'</div><div class="grid2">'+tile('pairmode:Single pairing','scan','Single pairing','One device at a time',pairMode==='Single pairing')+tile('pairmode:Batch pairing','layers','Batch pairing','Many compatible devices',pairMode==='Batch pairing')+'</div><div class="panel"><div class="row"><h2>Discovered devices</h2>'+btn('pair',ico('plus')+' Start pairing','smallbtn')+'</div>'+(paired?row('toggle-right','3-gang wall switch','Zigbee · 3 channels',pill('Paired')):'<span class="muted">No devices enrolled in this example.</span>')+'</div>';
+case 8:return intro('Step 6','Identify & assign','Press a switch channel and name the device it controls.')+'<div class="grid2"><div class="panel"><h2>Physical switch</h2><div class="touch-demo">'+[0,1,2].map(i=>'<button type="button" class="'+(channel===i?'active':'')+'" data-act="channel:'+i+'">'+ico('power')+'CH '+(i+1)+'</button>').join('')+'</div><span class="muted">Simulated physical button press</span></div><div class="panel fields"><span class="pill">Channel '+(channel+1)+' identified</span>'+field('Channel name','channelname',labels[channel])+'<label>Assign room'+select('assign',rooms,activeRoom)+'</label>'+btn('savechannel','Save channel','primary')+'</div></div><div class="panel list">'+labels.map((n,i)=>row('lightbulb','CH '+(i+1)+' · '+escape(n),i===channel?escape(activeRoom):'Room assignment',i===channel?pill('Selected'):'')).join('')+'</div>';
+case 9:return intro('Step 7','Ready for handover','Review the installation and confirm the actual devices work.')+'<div class="panel list">'+row('check-circle-2','Integration services','All selected modules',pill('Demo pass'))+row('check-circle-2','Device assignment','3 channels identified',pill('Demo pass'))+row('check-circle-2','Manual switch feedback','Check in each room',pill('Demo pass'))+row('shield-check','Pairing closed','Credentials protected',pill('Demo pass'))+'</div>'+note('This preview uses simulated results. Real installation requires hardware tests.');
+case 10:return '<div class="room-head"><div class="intro"><span class="over">Welcome back</span><h1>My home</h1><p class="muted">'+lights.filter(Boolean).length+' lights on · Local control</p></div>'+btn('alloff','All off','secondary')+'</div><div class="home-summary"><div><span class="over">Home overview</span><div class="home-number">'+lights.filter(Boolean).length+'<span> / 4</span></div><p>Lights active</p></div><div class="home-symbol">'+ico('house')+'</div></div><div class="row"><h2>Scenes</h2>'+btn('go:14','View all','smallbtn')+'</div><div class="grid3">'+sceneCard('Home','house')+sceneCard('Away','door-open')+sceneCard('Movie','film')+'</div><div class="row"><h2>Favorites</h2>'+btn('go:13','All devices','smallbtn')+'</div><div class="grid2">'+[0,1,2,3].map(light).join('')+'</div>';
+case 11:return intro('My home','Rooms','Select a room to control its devices.')+'<div class="screen-nav"><button class="active" data-act="floor:Ground floor">Ground floor</button><button data-act="floor:First floor">First floor</button></div><div class="grid2">'+rooms.map((r,i)=>'<button type="button" class="tile" data-act="room:'+escape(r)+'"><div class="tiletop">'+ico(['sofa','cooking-pot','bed-double','door-open'][i%4])+ico('chevron-right')+'</div><h2>'+escape(r)+'</h2><span class="muted">'+(r==='Living room'?'2 devices':'1 device')+'</span></button>').join('')+'</div>';
+case 12:return intro(escape(floor),escape(activeRoom),'Control the devices in this room.')+'<div class="grid2">'+(activeRoom==='Living room'?[0,1]:activeRoom==='Kitchen'?[2]:[3]).map(light).join('')+'</div>'+btn('go:11',ico('arrow-left')+' All rooms');
+case 13:return intro('My home','Devices','Manage lights and switches across your home.')+'<div class="grid2">'+[0,1,2,3].map(light).join('')+'</div><div class="panel">'+row('plug','Hallway plug','Last seen 15 minutes ago',pill('Offline',true))+'</div>';
+case 14:return intro('Routines','Scenes','Set the mood with a single tap.')+'<div class="grid2">'+sceneCard('Home','house')+sceneCard('Away','door-open')+sceneCard('Movie','film')+sceneCard('Sleep','moon')+'</div><div class="row"><h2>Schedules & automations</h2>'+btn('go:15','Manage','smallbtn')+'</div>';
+case 15:return intro('Routines','Automations','Create time-based and device-based routines.')+'<div class="panel list">'+row('clock','Evening lighting','Every day · 18:30',btn('automation',automation?'Enabled':'Disabled','smallbtn'))+row('moon','Bedtime','Every day · 23:00',pill('Enabled'))+'</div>'+btn('newautomation',ico('plus')+' New automation','primary');
+case 16:return intro('My home','Settings','Personalize your CPsmart experience.')+'<div class="panel list">'+row('moon','Appearance',dark?'Dark':'Light',btn('theme','Change','smallbtn'))+row('languages','Language',lang,btn('language','Change','smallbtn'))+row('wifi','Local system','Connected to CPsmart',pill('Online'))+row('lock','Technician access','Authorization required',btn('go:17','Open demo','smallbtn'))+'</div>';
+case 17:return intro('Technician','System maintenance','Manage existing integrations without restarting setup.')+'<div class="panel list">'+row('network','Integrations','Configure or add technologies',btn('go:1','Manage','smallbtn'))+row('radio-tower','Zigbee network','Coordinator and repeaters',btn('go:3','Manage','smallbtn'))+row('scan','Add device','Single / batch onboarding',btn('go:7','Open','smallbtn'))+row('door-open','Home structure','Floors and rooms',btn('go:6','Edit','smallbtn'))+row('shield-check','Diagnostics & backup','System health and recovery',btn('go:4','View','smallbtn'))+'</div>';
+}}
+function render(){
+jump.value=String(s);root.querySelector('#cp-counter').textContent=(s+1)+' / '+names.length;
+shell.classList.toggle('dark',dark);let installer=s<10;
+const header=(phone?'<div class="phone-status"><span>9:41</span><span>'+ico('wifi')+' <span class="battery"></span></span></div>':'')+'<div class="header"><div class="brand"><span class="mark">CP</span>CPsmart</div><div class="head-right"><span class="hide-small">'+(installer?'Technician setup':'My home')+'</span><span class="status"><span class="dot"></span> Local</span><span>19:42</span></div></div>';
+const progress=installer?'<div class="wizard-progress"><div style="width:'+steps[s]/7*100+'%"></div></div>':'';
+const footer=installer?'<div class="footer">'+btn('back',ico('chevron-left')+' Back','secondary')+'<span class="muted">Step '+steps[s]+' of 7</span>'+btn('next',s===9?'Finish setup':('Continue '+ico('chevron-right')),'primary')+'</div>':'<div class="nav">'+navTitles.map(([i,t,n])=>'<button type="button" data-act="go:'+n+'" class="'+(s===n||(s===12&&n===11)||(s===15&&n===14)||(s===17&&n===16)?'active':'')+'">'+ico(i)+t+'</button>').join('')+'</div>';
+shell.innerHTML=header+progress+'<div class="workspace '+(installer?'installer':'customer')+'">'+(!installer&&!phone?footer:'')+'<main class="body">'+body()+(notice?note(escape(notice)):'')+'</main>'+((installer||phone)?footer:'')+'</div>';
+
+}
+jump.innerHTML=names.map((n,i)=>'<option value="'+i+'">'+(i<10?'Installer · ':'Customer · ')+n+'</option>').join('');
+jump.addEventListener('change',()=>{s=Number(jump.value);notice='';render()});
+function device(m){phone=m;root.classList.toggle('phone',m);root.querySelector('#cp-panel').setAttribute('aria-pressed',String(!m));root.querySelector('#cp-phone').setAttribute('aria-pressed',String(m));if(m&&s<10)s=10;render()}
+root.querySelector('#cp-panel').addEventListener('click',()=>device(false));root.querySelector('#cp-phone').addEventListener('click',()=>device(true));
+root.querySelector('#cp-theme').innerHTML=ico('moon')+' Appearance';
+root.querySelector('#cp-theme').addEventListener('click',()=>{dark=!dark;render()});
+shell.addEventListener('change',e=>{let f=e.target.dataset.field;if(!f)return;let v=e.target.value;if(f==='ip')ip=v;if(f==='port')port=v;if(f==='home')homeName=v;if(f==='floor')floor=v;if(f==='lang')lang=v;if(f==='channelname')labels[channel]=v;if(f==='assign')activeRoom=v;});
+shell.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;let [a,v]=b.dataset.act.split(':');notice='';switch(a){
+case 'go':s=Number(v);break;
+case 'next':if(s===2&&!connected){notice='Test the coordinator connection before proceeding.';break;} if(s===1&&!tech.size){notice='Select at least one integration.';break;} if(s===1&&!tech.has('Zigbee'))s=5;else if(s===4&&tech.size===1&&tech.has('Zigbee'))s=6;else if(s<=9)s++;break;
+case 'back':if(s===0)break;if(s===5&&!tech.has('Zigbee'))s=1;else if(s===6&&tech.size===1&&tech.has('Zigbee'))s=4;else s--;break;
+case 'tech':tech.has(v)?tech.delete(v):tech.add(v);break;
+case 'mode':mode=v;connected=false;break;
+case 'connect':connected=true;notice='Simulated connection check completed.';break;
+case 'repeater':reps.push('Repeater '+(reps.length+1));notice='Demo router enrolled. Pairing closed.';break;
+case 'remove':reps.splice(Number(v),1);break;
+case 'test':notice=v+' simulated readiness check completed.';break;
+case 'addroom':rooms.push('Room '+(rooms.length+1));break;
+case 'pairmode':pairMode=v;break;
+case 'discover':selectedDiscovery=v;notice='Selected '+v+' discovery.';break;
+case 'pair':paired=true;notice='Simulated device discovered; join window closed.';break;
+case 'channel':channel=Number(v);break;
+case 'savechannel':notice='Channel assignment saved in preview.';break;
+case 'light':lights[Number(v)]=!lights[Number(v)];break;
+case 'alloff':lights.fill(false);break;
+case 'scene':scene=v;lights=v==='Home'?[true,false,true,false]:v==='Movie'?[false,true,false,false]:[false,false,false,false];break;
+case 'room':activeRoom=v;s=12;break;
+case 'floor':floor=v;notice='Selected '+v;break;
+case 'automation':automation=!automation;break;
+case 'newautomation':notice='Example: select time, room and light action. Automation editor planned.';break;
+case 'theme':dark=!dark;break;
+case 'language':lang=lang==='English'?'Ελληνικά':'English';notice='Language choice saved; preview copy remains English.';break;
+case 'wifi':notice='Wi-Fi setup is a planned network settings dialog.';break;
+}render()});
+render();
+})();
+</script>
+
+</body></html>
