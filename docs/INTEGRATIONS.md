@@ -8,11 +8,13 @@ Wi-Fi is a connection medium, not a generic control API. The supported catalog m
 | Initial #1 | Zigbee | Zigbee radio via coordinator + Zigbee2MQTT/MQTT | Primary |
 | Initial #2 | Tasmota | Wi-Fi + LAN MQTT | Preinstalled/approved firmware devices |
 | Initial #3 | Shelly | Wi-Fi or Ethernet + local API/MQTT | Verified generation/model |
-| Initial #4 | Sonoff eWeLink LAN | Wi-Fi + supported LAN mechanisms | Explicitly supported models only; may require provisioning/authentication |
+| Deferred | Sonoff eWeLink LAN | Wi-Fi + supported LAN mechanisms | Outside initial release; separately approved model-specific research only |
 | Later | Matter | IP via Wi-Fi/Ethernet or Thread | Controller and Thread infrastructure as applicable |
 | Later | Tuya/Smart Life | Wi-Fi; documented or otherwise authorized compatible local/cloud integration | Local preference; cloud opt-in and explicit limitations |
 | Later | KinCony | Ethernet/MQTT or approved local protocol | Panel-mounted I/O; separate electrical/safety design |
 | Optional | Cloud webhooks/IFTTT | Internet | Not part of offline control guarantee |
+
+Only Zigbee, Tasmota and Shelly are in the initial release. The other rows are deferred research, not selectable options, dependencies or pilot blockers. Manufacturer branding is independent of the adapter: compatible Sonoff/Tuya-branded Zigbee devices or devices with approved Tasmota firmware can qualify under those integrations.
 
 ## 2. Zigbee (primary)
 Zigbee2MQTT runs on the Pi, connected to the local MQTT broker. It communicates with a compatible coordinator; the coordinator creates/manages the Zigbee radio network. Zigbee endpoints and routers communicate over Zigbee radio, not Wi-Fi or IP.
@@ -45,13 +47,18 @@ Tasmota is firmware, typically on Wi-Fi devices; it is not itself a radio protoc
 
 Step 3 prepares broker endpoint, authentication and adapter health. Step 5 guides per-device commissioning per model, including joining LAN, unique MQTT credentials/topics and status discovery. Prefer supported authenticated discovery/status mechanisms; provide manual registration fallback. Verify topic/identity mapping, commands, status reports, availability (including LWT where supported), and each relay endpoint. Use broker ACLs and no anonymous shared default credentials. Do not auto-flash unknown hardware or assume all switch models are safely flashable. No retained actuator commands. Confirm actual state after command or manual actuation. Test DHCP change, broker loss, Pi restart and no internet.
 
+Illustrative MQTT contract for a verified device using default Tasmota prefixes and topic kitchen_switch: publish ON to cmnd/kitchen_switch/POWER, observe stat/kitchen_switch/POWER (or RESULT) and reconcile the reported state. For a configured multi-relay device, use the actual POWER1, POWER2, etc. mapping. Do not retain actuator commands; require actual device state feedback. See https://tasmota.github.io/docs/MQTT/ .
+
 ## 4. Shelly
 Shelly is a manufacturer, not a generic Wi-Fi standard. Candidate devices include retrofit relay Shelly 1 Mini family, 2PM family and DIN-rail Pro models. Actual version/suitability must be verified; certain Pro devices can use Ethernet. Prefer documented local API; support MQTT where appropriate. Separate generations with differing interfaces behind one adapter contract. Discover known candidates through supported LAN mechanisms, with manual address entry as fallback. Verify credentials and stable device identity; device may require initial Wi-Fi setup, device-local configuration or supported provisioning steps. Normalize switches/relay channels and availability; do not assume cover/energy operations are present just because the device is Shelly. Verify bidirectional state, physical control, restart and offline internet.
 
-## 5. Sonoff eWeLink LAN
+For a verified Shelly Gen2+ switch, an example RPC request is `{"method":"Switch.Set","params":{"id":0,"on":true}}`; use Switch.GetStatus for reported state and the actual component IDs of the device. Gen1 and other device generations may need different APIs, which must be handled within the Shelly adapter. See https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Switch/ .
+
+## 5. Sonoff eWeLink LAN — deferred, not part of initial release
+Do not implement this integration, expose it in the initial setup wizard, or require it for any initial phase or pilot. The following notes are background for future founder-approved research only.
 Support only verified model/firmware combinations with a documented/authorized local control path. Not every Sonoff Wi-Fi device supports suitable LAN control. Some models need initial vendor app provisioning, credential/key/account setup or cloud involvement. Make such dependencies explicit per model; no vendor cloud dependence for approved core day-to-day control. Do not reverse engineer private account credentials or bypass security. A Sonoff Zigbee product belongs to the Zigbee adapter, not this Wi-Fi adapter. Unsupported or cloud-only variants must not falsely show LAN support.
 
-Step 3 enables adapter and validates required authorization/configuration; Step 5 handles discovery/manual registration as applicable. Test permitted local state/events, multi-channel behavior, physical control and true internet outage. If a candidate cannot meet these requirements, defer it and document why; do not advertise blanket Sonoff compatibility.
+If this integration is approved in a future release, its own commissioning flow would validate authorization/configuration and device registration. Test permitted local state/events, multi-channel behavior, physical control and true internet outage. If a candidate cannot meet these requirements, defer it and document why; do not advertise blanket Sonoff compatibility.
 
 ## 6. Future extensions
 - Tuya/Smart Life: only models with validated authorized control; differentiate local vs optional cloud setup/control and credentials. Cloud support is not equivalent to offline capability.
@@ -62,4 +69,4 @@ Step 3 enables adapter and validates required authorization/configuration; Step 
 ## 7. Catalog evidence template
 Record manufacturer, SKU, firmware, hardware revision, radio/transport, onboarding instructions, adapter version, supported channels/capabilities, neutral/back-box/rating considerations, required vendor onboarding, physical control with network down, reported state behavior, actual tests (unit/sim/LAN/hardware), known limitations, source documentation, date and result. Only approved combinations appear in installer recommended catalog.
 
-Implementation research starting points (verify latest docs before coding): https://www.zigbee2mqtt.io/ ; https://tasmota.github.io/docs/ ; https://shelly-api-docs.shelly.cloud/ ; https://mosquitto.org/documentation/ . Verify manufacturer documentation for actual Sonoff LAN models and coordinator hardware. No claim is made that any current firmware has already been tested.
+Implementation research starting points (verify latest docs before coding): https://www.zigbee2mqtt.io/ ; https://tasmota.github.io/docs/ ; https://shelly-api-docs.shelly.cloud/ ; https://mosquitto.org/documentation/ . Verify manufacturer documentation for the actual approved coordinator and device models. No claim is made that any current firmware has already been tested.

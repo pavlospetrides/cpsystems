@@ -29,16 +29,16 @@ Mobile is a dedicated layout, not a shrunken landscape dashboard. Initial implem
 
 ## Screen specification
 
-The reference has 18 views. The installer uses a linear flow with conditional integration screens. A technician can revisit appropriate maintenance screens after setup. "Demo ready" statuses in the HTML MUST be replaced by real health and state in production. Read INSTALLER_WIZARD.md for every required gate, state and edge case.
+The reference has 18 views. The selectable initial integration cards are Zigbee, Tasmota and Shelly only. The installer uses a linear flow with conditional integration screens. A technician can revisit appropriate maintenance screens after setup. "Demo ready" statuses in the HTML MUST be replaced by real health and state in production. Read INSTALLER_WIZARD.md for every required gate, state and edge case.
 
 | View | Elements, visual hierarchy and interaction |
 |---|---|
 | 01 Welcome & Network | CPsmart wordmark, title, language picker, local Ethernet/Wi-Fi status, assisted network setup, secure installer authorization. Continue only on validated readiness. |
-| 02 Select Technologies | Multi-select cards in a two-column grid: Zigbee, Tasmota, Shelly and verified Sonoff LAN. Icon, name, short transport label, selection check. Disabled/not-available notice for future integrations; no generic Wi-Fi compatibility. |
+| 02 Select Technologies | Multi-select cards in a two-column grid: exactly Zigbee, Tasmota and Shelly (once available). Icon, name, short transport label, selection check. Omit deferred integrations; no generic Wi-Fi compatibility. |
 | 03 Zigbee Coordinator | Ethernet/PoE and USB choice cards, conditional IP/hostname, port, adapter/model or serial-device fields, Test Connection. Show clear pending, connected, rejected, timeout and retry states. Do not assume a universal port. |
 | 04 Zigbee Repeaters | Router list with name/location/type/availability; Add Repeater, timed joining/pairing progress, confirmed router vs unsupported device. Empty state, skip option, optional multiple repeaters, confirmation before removal. |
 | 05 Network Verification | Coordinator, broker/driver, repeaters and join-closed status list. Show provisional coverage warning, diagnostics and real errors. No false signal score. |
-| 06 Tasmota / Shelly / Sonoff | Card/row for each selected supported integration, relevant settings and health/verification. Tasmota broker configuration, Shelly API access, Sonoff model-specific authorization. If no other technology selected skip automatically. Real production fields depend on verified adapter. |
+| 06 Tasmota / Shelly | Card/row for each selected supported integration, relevant settings and health/verification. Tasmota broker configuration and Shelly API access. If no other technology selected skip automatically. Real production fields depend on verified adapter. |
 | 07 Create Home | Name, floor list/selector, room cards, add/edit/delete controls with validation. Later assign repeater provisional locations to rooms; stable identifiers. |
 | 08 Discover & Pair | Integration filter, single/batch pairing cards, discover/enroll button, per-device interview/availability/capability result, cancel/timeout/close joining. For Wi-Fi give applicable provisioning instructions; no generic pairing guarantee. |
 | 09 Identify & Assign | Physical switch illustration with 1..N real endpoints, active channel from actual reported event, channel name and floor/room select, save each channel and show assignment progress. Alternative identification when physical press unavailable. |

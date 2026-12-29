@@ -25,12 +25,11 @@ Goal: same experience for approved Wi-Fi/MQTT switches without Zigbee radio.
 - Integrate with unified API/UI and normalized state. Ensure no retained actuator commands or stale replay.
 - Exit: approved real Tasmota models (including multi-channel if available) successfully provision, control, report manual changes and recover from broker/device restart; no internet required for tested local control. Missing real hardware stays a blocker.
 
-## Phase 3 — Shelly and verified Sonoff LAN
-Goal: broaden compatible device catalog with local vendor integrations.
-- 3A: Shelly adapter, generation-specific local API/MQTT mapping, discovery/manual address, credential handling and real relay tests.
-- 3B: Sonoff LAN model research, authorized provisioning and local control validation; implement only verified supported model/firmware. If no approved model, explicitly defer rather than block safe core Zigbee/Tasmota/Shelly pilot or falsely support Sonoff.
-- Test mixed installation where one room has different providers; one API, normalized state and no duplicate identity.
-- Exit: real Shelly and any claimed Sonoff models pass model-specific LAN/no-internet tests; compatibility matrix and limitations documented. Sonoff is independently gated, not blanket support.
+## Phase 3 — Shelly integration
+Goal: complete the three approved initial integrations (Zigbee, Tasmota, Shelly).
+- Implement Shelly adapter, generation-specific local API/MQTT mapping, discovery/manual address, credential handling and real relay tests.
+- Test mixed installation with all three approved providers; one API, normalized state and no duplicate identity. Verify physical control and state feedback.
+- Exit: approved real Shelly models pass model-specific LAN/no-internet, manual-control, restart and multi-channel tests where applicable; compatibility matrix and limitations documented. The initial release has no Sonoff/eWeLink LAN dependency or gate.
 
 ## Phase 4 — Technician Setup Wizard
 Goal: full seven-step guided commissioning.
@@ -75,7 +74,7 @@ Goal: reviewed launch-ready CPsmart product.
 - Exit: owner authorization and all applicable safety/compliance, reliability, support and commercial gates confirmed; no implied approval simply because software works.
 
 ## Parallel and future scope
-Later additions may be planned after the initial local foundation is proven: Matter (including Thread where needed), Tuya/Smart Life, KinCony panel I/O, additional sensors, shutters, HVAC, energy, cameras and native apps. Each gets its own scoped roadmap extension, interface contract, real hardware matrix and exit criteria. No generic Wi-Fi control claim. Do not add IFTTT/cloud dependency to core control.
+Later additions require separate founder approval after the initial local foundation is proven: Sonoff/eWeLink LAN, Matter (including Thread where needed), Tuya/Smart Life, KinCony panel I/O, additional sensors, shutters, HVAC, energy, cameras and native apps. Each gets its own scoped roadmap extension, interface contract, real hardware matrix and exit criteria. No generic Wi-Fi control claim. Do not add IFTTT/cloud dependency to core control.
 
 ## Completion evidence record (per phase)
 - Phase/status: planned, in progress, code complete, hardware verified, accepted (explicit).

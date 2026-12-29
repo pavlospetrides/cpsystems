@@ -18,6 +18,7 @@ These are working design choices, not a mandate to replace a sound existing impl
 Do not require internet at runtime. Development may download packages; the installer image should bundle pinned dependencies and supported integrations. Native mobile apps are later; the first mobile interface is responsive local web/PWA.
 
 ## 2. Topology
+The initial product supports exactly three independent integration families: Zigbee, Tasmota, and Shelly. Deferred providers are not part of this runtime topology, installer, or acceptance gate.
 ```mermaid
 flowchart TD
   Z[Zigbee switches and routers] <-->|Zigbee mesh| C[Ethernet or USB Coordinator]
@@ -25,7 +26,6 @@ flowchart TD
   Z2M <-->|MQTT| M[Mosquitto]
   T[Tasmota Wi-Fi devices] <-->|MQTT over LAN| M
   S[Shelly Wi-Fi or Ethernet] <-->|Local API or MQTT| A[Integration adapters]
-  E[Supported Sonoff LAN devices] <-->|Model-specific LAN API| A
   M <--> A
   A <--> CORE[CPsmart Core: state, device registry, permissions, automation]
   CORE <--> DB[(SQLite)]
@@ -71,7 +71,7 @@ All adapters expose common operations, with feature flags for capabilities:
 - reconcile state after startup/reconnection without sending old commands
 - remove/unpair only via explicit authorized workflow; diagnostics and backup hooks as appropriate
 
-Use stable provider data (Zigbee IEEE address + endpoint, Tasmota stable device ID/topic mapping, Shelly stable device identity, verified Sonoff identifier). Check state and capabilities against the model/firmware. Unknown devices are discoverable candidates but not automatically controllable. Normalize incoming data and validate schemas. Do not execute shell strings from UI input.
+Use stable provider data (Zigbee IEEE address + endpoint, Tasmota stable device ID/topic mapping, Shelly stable device identity). Check state and capabilities against the model/firmware. Unknown devices are discoverable candidates but not automatically controllable. Normalize incoming data and validate schemas. Do not execute shell strings from UI input.
 
 ## 6. API and event semantics
 Proposed resource groups: /api/setup, /api/integrations, /api/homes, /api/floors, /api/rooms, /api/devices, /api/channels, /api/commands, /api/health, /api/scenes and /api/automations. Define request/response types before implementing. Installer-only mutations and diagnostics require role enforcement server-side.

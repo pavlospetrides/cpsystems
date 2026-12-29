@@ -1,7 +1,7 @@
 # Installer first-run and maintenance workflow
 
 ## 1. User experience requirements
-First boot (after OS startup) opens a secure Technician Setup Wizard. Technician works entirely from the CPsmart touchscreen or an authorized local installer UI. No shell, manual YAML or software download should be required for a normal installation. All selected integrations should be prepackaged in the supported image. Show only technologies actually available in that release; future integrations must be disabled/labeled not available, never simulated as working.
+First boot (after OS startup) opens a secure Technician Setup Wizard. Technician works entirely from the CPsmart touchscreen or an authorized local installer UI. No shell, manual YAML or software download should be required for a normal installation. All selected integrations should be prepackaged in the supported image. Show only the three initial integration families (Zigbee, Tasmota and Shelly) that are actually available in that release. Deferred integrations are omitted from the selectable UI, never simulated as working.
 
 Wizard is a resumable state machine backed by the local database. Save validated inputs and real integration/device outcomes after every step. Support Back, Continue, Retry and Cancel where safe. Continue is enabled only when the required fields and real health gates pass; optional infrastructure may be skipped. If interrupted/rebooted, reopen the last incomplete step and re-check service health. Finish writes the explicit completed marker only after final validation; later boots load customer UI, not setup. Installer can reopen scoped maintenance screens at any time with authorization. No forced factory reset to add a device.
 
@@ -13,14 +13,14 @@ Wizard is a resumable state machine backed by the local database. Save validated
 - Gate: local core and database healthy, authorized installer session and required LAN available or explicit offline setup path for applicable hardware.
 
 ## 3. Step 2 — Select integrations
-Present multi-select cards, not an exclusive radio list. Examples: Zigbee, Tasmota, Shelly, Sonoff LAN. One home can combine Zigbee lighting, Tasmota switches and Shelly relays. No separate generic Wi-Fi option implying universal control. Optional unsupported/future integrations are labeled unavailable.
+Present multi-select cards, not an exclusive radio list. The only initial choices are Zigbee, Tasmota, and Shelly. One home can combine Zigbee lighting, Tasmota switches and Shelly relays. No separate generic Wi-Fi option implying universal control. Do not include deferred integrations as selectable cards.
 - At least one supported integration for commissioning; allow explicit lab/demo mode only if clearly labeled and isolated.
 - Show a short explanation, prerequisites and availability of each.
 - Persist selection before continuing. Selection can be amended later without affecting other enrolled devices. Never wipe a configured integration because the selection screen is revisited.
 - Gate: selection validated against installed/supported modules.
 
 ## 4. Step 3 — Configure integrations (dynamic)
-Only selected supported integrations appear. Configuration and service readiness are automated by the backend with installer-friendly errors and manual fallback. Do not equate service process started with available device control. No end-device pairing for ordinary switches yet.
+Only selected supported integrations appear. When Zigbee is not selected, skip all three Zigbee substeps; when neither Tasmota nor Shelly is selected, skip their configuration screen. Mixed combinations remain supported. Configuration and service readiness are automated by the backend with installer-friendly errors and manual fallback. Do not equate service process started with available device control. No end-device pairing for ordinary switches yet.
 
 ### Step 3.1 — Zigbee Coordinator
 Applicable only when Zigbee selected. Choose Ethernet/PoE or USB. Ethernet: show discovered candidates if supported, then manual IP/hostname, TCP port and adapter configuration when needed. USB: discover supported serial devices and stable path. Actual model-specific transport values are verified, not universal constants.
@@ -50,9 +50,6 @@ Prepare local Mosquitto with secure credentials, network endpoint and adapter su
 ### Shelly configuration (if selected)
 Enable the generation-aware local adapter, verify adapter/network readiness and required authorization options, provide manual discovery fallback. Initial device-specific Wi-Fi provisioning/registration belongs to Step 5; optionally pre-list reachable candidates without assigning them yet.
 
-### Sonoff LAN configuration (if selected)
-Enable only supported LAN implementation; disclose required provisioning/authorization/model limitations and handle rejection. No blanket local support or fake successful discovery. Prepare adapter for Step 5.
-
 Gate: all selected integration services that are necessary for the planned installation have passed their real readiness checks, or technician explicitly removes/defer an integration with clear explanation. Never mark disabled or untested adapters as healthy.
 
 ## 5. Step 4 — Create Home
@@ -67,7 +64,7 @@ Present tabs/sections per enabled integration and an aggregated list. Distinguis
 - Existing paired devices should reconnect without new pairing after a normal power failure (same network, sufficient coverage). Avoid automatic resets.
 
 ### Wi-Fi / Ethernet device integrations
-Guide per-device provisioning where required; Tasmota Wi-Fi/MQTT details, Shelly model-specific local configuration, verified Sonoff LAN requirements. Once provisioned, discover or add manually and validate actual supported local operations. Never claim universal Wi-Fi scan/control.
+Guide per-device provisioning where required; Tasmota Wi-Fi/MQTT details and Shelly model-specific local configuration. Once provisioned, discover or add manually and validate actual supported local operations. Never claim universal Wi-Fi scan/control.
 
 Gate: no open pairing session, successfully enrolled devices persisted without duplicates, failures clearly separated. Require at least one verified controllable device for a normal initial commissioning; allow intentionally incomplete installation saved as draft, not finished.
 

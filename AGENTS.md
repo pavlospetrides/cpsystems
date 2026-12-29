@@ -13,7 +13,7 @@ Treat the latest explicit founder requirements as authoritative. The specs disti
 
 ## How to work
 - Inspect the repository, branch, existing files, migrations, tests and uncommitted changes before work; do not assume any phase has been implemented.
-- Implement the earliest incomplete development phase or the phase explicitly requested. Do not implement all future integrations at once.
+- Implement the earliest incomplete development phase or the phase explicitly requested. Initial release scope is exactly Zigbee (Phase 1), Tasmota (Phase 2), and Shelly (Phase 3). The initial installer and supported catalog must expose only these integrations. No Sonoff/eWeLink LAN, Tuya, Matter, KinCony, or other integration code/UI unless the founder explicitly approves a separate roadmap extension. A compatible Sonoff-branded Zigbee or Tasmota device may still belong to its respective approved adapter; brand is not a protocol.
 - Prefer small, working vertical slices. Functionality, security, persistence and real-device reliability precede decorative UI, packaging and production deployment.
 - Keep provider-specific behavior inside integration adapters. UI consumes normalized capabilities, state and commands through the local backend. Do not hard-code specific vendors, switch gangs or room counts.
 - Never claim support for all Wi-Fi or Zigbee products. Maintain model/firmware-specific evidence and explicit unsupported states; verify actual vendor docs and pinned versions before integrating.

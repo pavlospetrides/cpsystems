@@ -5,7 +5,7 @@ Status: requirements and design baseline, not implementation evidence.
 ## 1. Vision
 CPU Clinic wants to sell and install an integrated smart-home system, CPsmart, rather than a collection of unrelated vendor apps. A household has one local control backend. Users can use the wall panel, phone and computer to see rooms, control lights and devices, and eventually create automations. An installer configures the system through a guided interface without using terminal or editing configuration files.
 
-The same installation may mix Zigbee devices, Tasmota Wi-Fi switches, Shelly relays and supported Sonoff Wi-Fi products. The software must be extensible: a new supported model or protocol should not require rewriting the customer UI.
+The same installation may mix Zigbee devices, Tasmota Wi-Fi switches and Shelly relays. These are the three approved initial integrations. The software must be extensible: a new supported model or protocol should not require rewriting the customer UI.
 
 ## 2. Agreed product requirements
 - Local-first control: internet loss must not break supported local operations when the required LAN, hub and devices still work. No compulsory vendor cloud or subscription for the core supported catalog.
@@ -40,14 +40,14 @@ The wall panel and phone are clients of the same backend. They are not independe
 | Network | Ethernet preferred for fixed equipment; Wi-Fi supported when reliable |
 | Zigbee radio | External Ethernet/PoE coordinator preferred (candidate SMLIGHT SLZB-06); supported USB coordinator fallback |
 | Zigbee mesh | One coordinator per Zigbee network; compatible permanently powered router/repeater(s) as needed |
-| Initial lab devices | Two Zigbee touch switches, one Zigbee router/plug, two Tasmota switches, one Shelly relay, one Sonoff LAN-capable candidate; actual SKU/firmware must be validated |
+| Initial lab devices | Two Zigbee touch switches, one Zigbee router/plug, two Tasmota switches, one Shelly relay; actual SKU/firmware must be validated |
 
 No custom enclosure dimensions, supplier, production BOM, certification or specific switch model is final. Test actual wall boxes and local installation constraints in Cyprus (including depth, fixing geometry, neutral availability, electrical ratings and documented conformity). No assumption that every "EU" or "UK" product fits. Installer must verify suitability with qualified electrical personnel.
 
 ## 5. Scope and release boundaries
-Initial implementation sequence: Zigbee vertical slice -> Tasmota -> Shelly and verified Sonoff LAN -> complete installer wizard -> customer UI/automations -> hardening and pilot. Basic lighting, plugs and switches are the starting device classes. Detecting unknown or unsupported devices is not the same as controlling them.
+Initial implementation sequence: Zigbee vertical slice -> Tasmota -> Shelly -> complete installer wizard -> customer UI/automations -> hardening and pilot. Basic lighting, plugs and switches are the starting device classes. Detecting unknown or unsupported devices is not the same as controlling them.
 
-Later candidate classes: blinds/rollers, HVAC, energy metering, environmental/occupancy sensors, water heating, cameras, security, irrigation and garage doors. Each requires a separate capability/safety review; never treat high-consequence actuators as ordinary lights. Matter (Wi-Fi/Thread), Tuya/Smart Life, KinCony/panel-mounted I/O and cloud webhooks are candidate extensions, not promised support at initial release.
+Later candidate classes: blinds/rollers, HVAC, energy metering, environmental/occupancy sensors, water heating, cameras, security, irrigation and garage doors. Each requires a separate capability/safety review; never treat high-consequence actuators as ordinary lights. Sonoff/eWeLink LAN, Matter (Wi-Fi/Thread), Tuya/Smart Life, KinCony/panel-mounted I/O and cloud webhooks are deferred candidates, outside initial release scope. A Sonoff-branded device is not excluded if it independently qualifies under the approved Zigbee or Tasmota adapter.
 
 Out of initial scope: universal Wi-Fi discovery/control, arbitrary firmware flashing, mandatory cloud platform, third-party cloud account scraping, fully native mobile apps, paid subscriptions, production remote access, automated electrical installation.
 
