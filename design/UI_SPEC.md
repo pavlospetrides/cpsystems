@@ -15,7 +15,7 @@ Premium, phone-like touch experience; original CPsmart product identity, restrai
 - Card radius 16–22px, main action radius 12–14px, navigation control radius 16–20px. Fluid padding 16–28px, gaps 8–16px. Use consistent line icons.
 - Use subtle 150–250ms transitions for toggles, routing and state changes; respect reduced motion. Do not play endless decorative animations.
 - English copy in prototype is illustrative. Implement Greek/English localization keys, with real translations and long-string layout tests. No hardcoded customer names, devices, clocks, addresses or state.
-- The prototype's CP mark is a typographic placeholder, not a final CPU Clinic logo. Replace with founder-supplied approved brand asset; do not invent a final logo.
+- Brand mark: use the founder-supplied CPU Clinic robot symbol only, cleaned from the supplied image ([cpuclinic-robot.png](assets/cpuclinic-robot.png)). No blue circle, enclosing rectangle, white badge or CPUCLINIC lettering. The small monochrome robot sits beside the CPsmart wordmark in the shared header, on both wall panel and phone; approximately 25×30px at standard layout, with transparent background and theme-aware foreground (graphite in light mode, pale gray in dark mode). The cleaned image is a derived logo asset for founder review; preserve the recognizable robot silhouette and do not redesign it or add vendor badges. Keep the product wordmark CPsmart separately readable.
 
 ## Target platforms
 
